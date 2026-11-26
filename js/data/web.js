@@ -1,0 +1,196 @@
+/* LearnVerse content: Web development (see js/data/_base.js for the field guide) */
+(function () {
+  const { ch, yt, link, lc, R, finish } = LV.dataHelpers;
+
+  const category =
+  {
+    id: "web",
+    name: "Web Development",
+    short: "Web",
+    icon: "🌐",
+    accent: "#06b6d4",
+    tagline: "Ship ideas to anyone with a browser.",
+    topics: [
+      {
+        id: "html-css",
+        title: "HTML/CSS",
+        level: "Beginner",
+        duration: "2 weeks",
+        summary: "Structure and style: the two languages every web page is built from.",
+        explanation: "HTML describes the structure and meaning of a page: headings, paragraphs, links, images and forms. CSS controls how it looks, including colours, fonts, spacing and layout. Using the right HTML element for each job, called semantic HTML, makes pages accessible to screen readers and easier for search engines. In CSS, every element is a box with content, padding, border and margin, and Flexbox and Grid are the modern tools for arranging those boxes. Media queries let one page adapt to phones, tablets and laptops.",
+        keyPoints: [
+          "Use semantic elements like header, nav, main, section and button.",
+          "The box model: content, padding, border, margin.",
+          "Flexbox for one-dimensional layouts; Grid for two-dimensional ones.",
+          "CSS variables make colours and themes easy to manage.",
+          "Design mobile-first, then add breakpoints for larger screens.",
+        ],
+        roadmap: [
+          { step: "HTML basics", detail: "Page structure, text, links, images, lists, tables and forms." },
+          { step: "CSS basics", detail: "Selectors, colours, fonts, the box model and specificity." },
+          { step: "Layout", detail: "Build three layouts with Flexbox and three with Grid." },
+          { step: "Responsive design", detail: "Media queries, relative units and responsive images." },
+          { step: "Project", detail: "Build and publish a personal portfolio page." },
+        ],
+        resources: [
+          ch("freecodecamp", "Full-length, free HTML and CSS courses."),
+          ch("codewithharry", "Beginner-friendly web development tutorials in Hindi."),
+          ch("fireship", "Fast, modern overviews of CSS features."),
+        ],
+        youtubeSearch: yt("html css full course"),
+      },
+      {
+        id: "javascript",
+        title: "JavaScript",
+        level: "Beginner",
+        duration: "4 weeks",
+        summary: "The language of the browser: make pages interactive and talk to servers.",
+        explanation: "JavaScript is the programming language that runs in every web browser and makes pages interactive. With it you can respond to clicks and typing, change what's on the page through the DOM, and fetch data from servers. Modern JavaScript includes let and const, arrow functions, template strings, destructuring and modules. Because JavaScript runs on a single thread, slow work such as network requests is handled asynchronously with promises and async/await. JavaScript also runs on servers through Node.js, so one language can power the whole stack.",
+        keyPoints: [
+          "Use const by default, let when you need to reassign, and avoid var.",
+          "Functions are values: you can pass them around and return them.",
+          "The DOM API lets you select, create and change page elements.",
+          "Promises and async/await handle work that finishes later.",
+          "Closures let functions remember variables from where they were created.",
+        ],
+        roadmap: [
+          { step: "Language basics", detail: "Variables, types, conditions, loops, functions, arrays and objects." },
+          { step: "The DOM", detail: "Selecting elements, handling events and updating the page." },
+          { step: "Async JavaScript", detail: "Promises, async/await and fetch() with a public API." },
+          { step: "Modern features", detail: "Modules, destructuring, spread, classes and array methods." },
+          { step: "Projects", detail: "Build a to-do app, a weather app and a quiz game." },
+        ],
+        resources: [
+          ch("freecodecamp", "Complete JavaScript courses and projects."),
+          ch("codewithharry", "A popular JavaScript series for beginners."),
+          ch("fireship", "Quick, sharp explainers on JavaScript concepts."),
+        ],
+        youtubeSearch: yt("javascript full course"),
+      },
+      {
+        id: "react",
+        title: "React",
+        level: "Intermediate",
+        duration: "4 weeks",
+        summary: "Build interactive user interfaces from reusable components.",
+        explanation: "React is a JavaScript library for building user interfaces out of small, reusable pieces called components. Each component is a function that returns what should appear on screen, written in JSX, which looks like HTML inside JavaScript. Components receive data through props and keep their own changing data in state using hooks like useState. When state changes, React automatically updates just the parts of the page that need to change. Frameworks built on React, like Next.js, add routing, server rendering and more for full applications.",
+        keyPoints: [
+          "Components are functions that return JSX.",
+          "Props pass data down; state holds data that changes.",
+          "useState and useEffect are the most important hooks.",
+          "Lists need a unique key for each item.",
+          "Lift state up to share it between components.",
+        ],
+        roadmap: [
+          { step: "Prerequisites", detail: "Be comfortable with modern JavaScript, especially arrays and functions." },
+          { step: "Components & JSX", detail: "Create components, pass props and render lists." },
+          { step: "State & events", detail: "useState, forms, events and conditional rendering." },
+          { step: "Effects & data", detail: "useEffect, fetching data from APIs and loading states." },
+          { step: "Build an app", detail: "Add routing, then build and deploy a full project." },
+        ],
+        resources: [
+          ch("freecodecamp", "Full React courses with projects."),
+          ch("fireship", "Fast overviews of React concepts and the ecosystem."),
+          ch("codewithharry", "A complete React series for beginners in Hindi."),
+        ],
+        youtubeSearch: yt("react js tutorial"),
+      },
+      {
+        id: "backend-apis",
+        title: "Backend & APIs",
+        level: "Intermediate",
+        duration: "4 weeks",
+        summary: "Build the server side: handle requests, apply logic and serve data through APIs.",
+        explanation: "The backend is the part of an application that runs on a server, where it stores data, applies business rules and handles security. Frontends talk to backends through APIs, most often REST APIs that use HTTP methods like GET, POST, PUT and DELETE on URLs called endpoints. Data is usually sent as JSON, and every response includes a status code such as 200 for success or 404 for not found. Popular choices include Node.js with Express and Python with FastAPI or Django. A good backend also handles authentication, input validation and errors carefully.",
+        keyPoints: [
+          "REST APIs use URLs for resources and HTTP methods for actions.",
+          "Status codes: 2xx success, 4xx client errors, 5xx server errors.",
+          "Never trust user input: always validate it on the server.",
+          "Authentication proves who a user is; authorisation decides what they can do.",
+          "Keep secrets like API keys in environment variables, not in code.",
+        ],
+        roadmap: [
+          { step: "How the web works", detail: "HTTP requests and responses, headers, methods and status codes." },
+          { step: "Your first server", detail: "Build a hello-world API with Express or FastAPI." },
+          { step: "CRUD API", detail: "Create, read, update and delete resources with proper routes." },
+          { step: "Auth & validation", detail: "Add login with tokens, input validation and error handling." },
+          { step: "Connect a frontend", detail: "Call your API from a web page and display the data." },
+        ],
+        resources: [
+          ch("freecodecamp", "Full backend courses for Node.js, Python and more."),
+          ch("fireship", "Short explainers on APIs, REST and backend concepts."),
+          ch("codewithharry", "Backend development tutorials in Hindi."),
+        ],
+        youtubeSearch: yt("backend development rest api tutorial"),
+      },
+      {
+        id: "databases",
+        title: "Databases",
+        level: "Intermediate",
+        duration: "3 weeks",
+        summary: "Store, organise and query your app's data with SQL and NoSQL databases.",
+        explanation: "A database stores your application's data so it survives after the program stops. Relational databases like PostgreSQL and MySQL store data in tables with rows and columns, and you query them with SQL. NoSQL databases like MongoDB store flexible documents, which suits data whose shape changes often. Good database design means choosing sensible tables, linking them with keys, and adding indexes to make common queries fast. Most backends use an ORM or a query library to talk to the database from code.",
+        keyPoints: [
+          "SQL databases use tables, rows, columns and relationships.",
+          "Primary keys identify rows; foreign keys link tables together.",
+          "JOINs combine data from multiple tables.",
+          "Indexes make reads faster but writes slightly slower.",
+          "Choose SQL for structured, related data; NoSQL for flexible documents.",
+        ],
+        roadmap: [
+          { step: "SQL basics", detail: "SELECT, WHERE, ORDER BY, INSERT, UPDATE and DELETE." },
+          { step: "Joins & grouping", detail: "INNER and LEFT JOIN, GROUP BY and aggregate functions." },
+          { step: "Schema design", detail: "Keys, relationships and the basics of normalisation." },
+          { step: "NoSQL", detail: "Try MongoDB and compare documents with tables." },
+          { step: "Use from code", detail: "Connect a database to your backend with an ORM." },
+        ],
+        resources: [
+          ch("freecodecamp", "Full SQL, PostgreSQL and MongoDB courses."),
+          ch("fireship", "Quick comparisons of database types and tools."),
+          ch("codewithharry", "SQL and database tutorials for beginners."),
+        ],
+        youtubeSearch: yt("database sql tutorial for beginners"),
+      },
+      {
+        id: "deployment",
+        title: "Deployment",
+        level: "Intermediate",
+        duration: "1 week",
+        summary: "Put your project on the internet so anyone can use it.",
+        explanation: "Deployment is the process of taking your app from your laptop and running it on a server that anyone can reach through a URL. Static sites, made of only HTML, CSS and JavaScript, can be hosted for free on services like GitHub Pages, Netlify or Vercel. Full-stack apps with a backend and database need a platform that runs your server, such as Render, Railway or a cloud provider. Git is at the centre of it all: you push code, and many platforms automatically build and deploy every change. Environment variables keep secrets like database passwords out of your code.",
+        keyPoints: [
+          "Static sites can be hosted for free and deploy in minutes.",
+          "Full-stack apps need a host for the server and the database.",
+          "Continuous deployment ships automatically on every push.",
+          "Use environment variables for secrets and configuration.",
+          "Docker packages your app so it runs the same everywhere.",
+        ],
+        roadmap: [
+          { step: "Git & GitHub", detail: "Commit, push and branch confidently." },
+          { step: "Deploy a static site", detail: "Publish your portfolio on GitHub Pages, Netlify or Vercel." },
+          { step: "Deploy a full-stack app", detail: "Host a backend and database on a cloud platform." },
+          { step: "Custom domain & HTTPS", detail: "Connect a domain name and enable HTTPS." },
+          { step: "Docker & CI/CD", detail: "Containerise your app and add automated tests before deploys." },
+        ],
+        resources: [
+          ch("freecodecamp", "Courses on Git, Docker, CI/CD and cloud deployment."),
+          ch("fireship", "Fast explainers on hosting, Docker and DevOps tools."),
+          ch("codewithharry", "Step-by-step deployment tutorials in Hindi."),
+        ],
+        youtubeSearch: yt("how to deploy a website"),
+      },
+    ],
+  };
+
+  finish(category, {
+    // Best free resources for each topic above
+    links: {
+      "html-css": [R.mdn, link("web.dev: Learn CSS", "https://web.dev/learn/css", "Google's free, modern CSS course."), R.roadmapFrontend, R.fcc],
+      javascript: [link("javascript.info", "https://javascript.info/", "The Modern JavaScript Tutorial, free and thorough."), R.mdn, R.roadmapJS, R.fcc],
+      react: [link("React docs: Learn", "https://react.dev/learn", "The official, interactive React tutorial."), R.roadmapReact, R.cs50web],
+      "backend-apis": [R.roadmapBackend, R.cs50web, R.fcc],
+      databases: [R.cs50sql, link("SQLBolt", "https://sqlbolt.com/", "Interactive SQL lessons."), R.roadmapSQL, link("PostgreSQL Documentation", "https://www.postgresql.org/docs/", "Official reference.")],
+      deployment: [link("Docker docs: Get started", "https://docs.docker.com/get-started/", "Containers from scratch."), R.roadmapGit, link("GitHub Skills", "https://skills.github.com/", "Free interactive GitHub courses.")],
+    },
+  });
+})();
